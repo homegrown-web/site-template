@@ -33,13 +33,17 @@ Private data such as an address or a tax ID never belongs there.
 In the site's repository, with everything committed:
 
 ```sh
-pipx run --spec copier==9.19.3 copier update
+pipx run --spec copier==9.19.3 copier update --defaults
 pnpm install
 pnpm verify && pnpm build
 ```
 
 Then review the diff and commit it. An update goes to the newest version tag of
-the template.
+the template, or to `main` while there is no tag.
+
+`--defaults` keeps the answers. To change the name or the default language
+later, edit `site/src/site.config.json`: these files belong to the site, so a
+new answer would not reach them.
 
 ## What belongs to whom
 
@@ -59,6 +63,8 @@ existing sites; add it there by hand.
 - Keep rendered files few: tools and editors cannot read them.
 - Nothing about a particular site goes in here: no design, fonts, logos,
   photographs or texts.
+- Sites get a change once it has a version tag (`v1.2.3`). Tags are set on
+  `main` by the maintainer and never moved.
 - `tests/` generates sites and checks them. Run it with
   `node --test 'tests/*.test.ts'`. It needs pnpm and pipx; the environment
   variables `COPIER` and `REUSE` can name other commands.

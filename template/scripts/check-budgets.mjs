@@ -20,8 +20,8 @@ export const MAX_IMAGE_BYTES = 5 * MiB;
 
 const JS = new Set([".js", ".mjs"]);
 const IMAGES = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg"]);
-// WAV masters and videos never belong in the build: audio is compressed,
-// video comes from YouTube (two-click consent).
+// WAV masters and videos never belong in the build: audio is compressed, and
+// videos are too large for a small static site.
 const FORBIDDEN_MEDIA = new Set([".wav", ".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"]);
 
 /**

@@ -8,10 +8,11 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const lang = Astro.currentLocale ?? siteConfig.defaultLocale;
 ---
 
 <!doctype html>
-<html lang={siteConfig.defaultLocale}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
