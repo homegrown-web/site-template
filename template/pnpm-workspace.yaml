@@ -1,0 +1,9 @@
+packages:
+  - site
+
+# Supply-chain guards: skip releases younger than three days, and run install
+# scripts only for the packages listed here.
+minimumReleaseAge: 4320
+allowBuilds:
+  esbuild: true
+  sharp: true

@@ -1,0 +1,46 @@
+---
+import { siteConfig } from "../site.config";
+import "../styles/tokens.css";
+
+interface Props {
+  /** Page title; the site's name is added to it. The home page has none. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang={siteConfig.defaultLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} – ${siteConfig.name}` : siteConfig.name}</title>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    padding: var(--space-page);
+    background: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

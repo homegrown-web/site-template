@@ -1,0 +1,31 @@
+# [[ site_name ]]
+
+The website of [[ site_name ]] (`[[ repository ]]`): a static
+[Astro](https://astro.build) site, generated from
+[homegrown-web/site-template](https://github.com/homegrown-web/site-template).
+
+## Work on the site
+
+Node as in `.nvmrc` and [pnpm](https://pnpm.io) are needed.
+
+```sh
+pnpm install
+pnpm dev      # local preview with live reload
+pnpm verify   # lint, types, astro check, unit tests
+pnpm build    # static output in site/dist
+```
+
+The name and the languages are in `site/src/site.config.json`, colours and
+fonts in `site/src/styles/tokens.css`. Texts marked `[PLACEHOLDER]` need a real
+text before the site goes live.
+
+## Updates from the template
+
+`copier update` brings in what changed in the template. How it works, and which
+files belong to this site, is explained in the
+[template's README](https://github.com/homegrown-web/site-template#readme).
+
+## Licence
+
+Code: MIT. Content, photographs and design: all rights reserved, see
+`REUSE.toml`.

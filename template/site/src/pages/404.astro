@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteConfig } from "../site.config";
+import { ui } from "../ui";
+---
+
+<Base title={ui.notFound}>
+  <h1>{ui.notFound}</h1>
+  <p>
+    <a href="/">{siteConfig.name}</a>
+  </p>
+</Base>
