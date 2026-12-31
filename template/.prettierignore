@@ -1,0 +1,10 @@
+# Prettier covers code and config only; prose, licence texts and generated
+# files keep their own formatting.
+pnpm-lock.yaml
+.copier-answers.yml
+LICENSES/
+docs/
+.github/
+*.md
+site/.astro/
+coverage/

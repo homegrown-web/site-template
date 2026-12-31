@@ -1,0 +1,26 @@
+# Licensing of every file, per the REUSE specification (https://reuse.software).
+version = 1
+
+[# TOML uses the placeholder brackets itself, hence the raw blocks. -#]
+[% raw -%]
+# Code and configuration.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Matthias Werner"
+SPDX-License-Identifier = "MIT"
+
+# Content, photographs, audio, logos and design. Anything in site/public/ counts
+# as such; name a file there in an annotation of its own if it is code.
+[[annotations]]
+path = [
+  "design/**",
+  "site/public/**",
+  "site/src/assets/**",
+  "site/src/content/**",
+  "site/src/styles/tokens.css",
+]
+precedence = "override"
+[% endraw -%]
+SPDX-FileCopyrightText = [[ copyright_holder | to_json(ensure_ascii=False) ]]
+SPDX-License-Identifier = "LicenseRef-AllRightsReserved"

@@ -1,0 +1,10 @@
+# Licensing of every file, per the REUSE specification (https://reuse.software).
+# Only code and generic text live here; a site's content, photographs and
+# design stay in the site's own repository.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Matthias Werner"
+SPDX-License-Identifier = "MIT"

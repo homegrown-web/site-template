@@ -1,0 +1,52 @@
+# Questions and rules for generating a site. How to use it: README.md.
+_min_copier_version: "9.19.3"
+_subdirectory: template
+
+# Only files ending in .jinja are rendered. The brackets differ from Jinja's
+# own because GitHub Actions uses {{ }} itself.
+_envops:
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  block_start_string: "[%"
+  block_end_string: "%]"
+  comment_start_string: "[#"
+  comment_end_string: "#]"
+
+# Starting points: created once, then they belong to the site. An update leaves
+# them out, so it neither changes them nor brings back one the site deleted.
+_exclude:
+  - "[% if _copier_operation == 'update' %]/site[% endif %]"
+  - "[% if _copier_operation == 'update' %]/package.json[% endif %]"
+  - "[% if _copier_operation == 'update' %]/pnpm-lock.yaml[% endif %]"
+  - "[% if _copier_operation == 'update' %]/pnpm-workspace.yaml[% endif %]"
+  - "[% if _copier_operation == 'update' %]/REUSE.toml[% endif %]"
+  - "[% if _copier_operation == 'update' %]/README.md[% endif %]"
+  - "[% if _copier_operation == 'update' %]/SECURITY.md[% endif %]"
+
+# No question may ask for private data such as a postal address or a tax ID:
+# the answers are stored in the site's public repository.
+repository:
+  type: str
+  help: GitHub repository of the site, as owner/name
+  validator: >-
+    [% if not (repository | regex_search('^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$')) %]
+    Write it as owner/name, for example homegrown-web/bakery.
+    [% endif %]
+
+site_name:
+  type: str
+  help: Name of the site, as visitors read it
+  validator: "[% if not site_name.strip() %]The site needs a name.[% endif %]"
+
+copyright_holder:
+  type: str
+  help: Person or company that owns the texts, photographs and design
+  validator: "[% if not copyright_holder.strip() %]Name the person or company.[% endif %]"
+
+default_locale:
+  type: str
+  help: Language of the pages at /
+  choices:
+    Deutsch: de
+    English: en
+  default: de

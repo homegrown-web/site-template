@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+coverage/
+
+# secrets — never commit
+.env
+.env.*
+.dev.vars
+*.dev.vars
+
+# media that must not enter git
+*.wav
+*.mp4
+*.mov
+*.m4v
